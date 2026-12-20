@@ -12,9 +12,6 @@ html {
 .where,
 .eyebrow,
 .linebtn,
-.railhead,
-.railhead div,
-.thumbs,
 .journal,
 .userbtn {
   display: flex;
@@ -101,7 +98,7 @@ html {
   color: #fffdf6;
   background: #20271b;
 }
-.aerial,
+.garden-loop,
 .opening:after {
   position: absolute;
   inset: 0;
@@ -109,7 +106,7 @@ html {
   background-size: cover;
   background-position: center;
 }
-.aerial video {
+.garden-loop video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -239,7 +236,6 @@ html {
   letter-spacing: 0.055em;
 }
 .folio p,
-.arrival p,
 .enquiry p {
   font-size: clamp(15px, 1.08vw, 19px);
   line-height: 2.12;
@@ -251,8 +247,7 @@ html {
   margin: auto;
 }
 .prose p,
-.enquiry p,
-.arrival p {
+.enquiry p {
   margin-top: 1.2em;
 }
 .duo {
@@ -264,15 +259,12 @@ html {
 .duo > * {
   min-width: 0;
 }
-.photo,
-.rail button {
+.photo {
   overflow: hidden;
   display: block;
   width: 100%;
 }
 .photo img,
-.rail img,
-.triptych img,
 .enquiry img {
   width: 100%;
   height: 100%;
@@ -303,16 +295,6 @@ button:hover .photo img {
 .linebtn:hover svg {
   transform: translate(3px, -3px);
 }
-.night {
-  background: #252d24;
-  color: #faf5e9;
-}
-.night .eyebrow {
-  color: #d5bc94;
-}
-.night p {
-  color: #d6d6c9;
-}
 .journal {
   justify-content: space-between;
   gap: 6%;
@@ -322,120 +304,17 @@ button:hover .photo img {
   max-width: 46%;
   align-self: flex-end;
 }
-.pair,
 .twins,
-.triptych,
-.scenes,
-.arrivalbody {
+.scenes {
   display: grid;
   gap: 1.5vw;
   grid-template-columns: 1fr 1fr;
-}
-.pair button {
-  aspect-ratio: 1.65;
-}
-figcaption,
-.rail span {
-  font-size: 13px;
-  letter-spacing: 0.09em;
-  display: block;
-  margin-top: 15px;
-  opacity: 0.86;
-}
-.railhead {
-  justify-content: space-between;
-  margin: 5vw 0 20px;
-  border-top: 1px solid #f9f1df3b;
-  padding-top: 32px;
-  letter-spacing: 0.15em;
-  font: 18px var(--serif);
-}
-.railhead button {
-  padding: 10px;
-}
-.railhead button:disabled {
-  opacity: 0.27;
-}
-.rail {
-  display: flex;
-  gap: 1.5vw;
-  overflow: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.rail button {
-  flex: 0 0 calc((100% - 4.5vw) / 4);
-  scroll-snap-align: start;
-  text-align: left;
-}
-.rail img {
-  aspect-ratio: 1.08;
-  height: auto;
-}
-.design {
-  grid-template-columns: 1.14fr 1fr;
-}
-.study,
-.study > div {
-  display: grid;
-  position: relative;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1.08;
-}
-.study > div {
-  animation: lift 0.55s both;
-}
-.study > svg {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-}
-.study img,
-.thumbs img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.thumbs {
-  gap: 9px;
-  margin-top: 3vw;
-}
-.thumbs button {
-  position: relative;
-  width: 20%;
-  aspect-ratio: 1;
-  border: 1px solid transparent;
-  background: #eeeae0;
-}
-.thumbs > button > img {
-  padding: 9%;
-}
-.thumbs button[aria-pressed='true'] {
-  border-color: #796447;
-}
-.mark-study {
-  position: relative;
-  width: 95%;
-  aspect-ratio: 456/180;
-  margin: auto;
-}
-.mark-study svg,
-.mark-study img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 #gallery,
 .guide {
   background: #eeeae0;
 }
-.scenes,
-.triptych {
+.scenes {
   grid-template-columns: repeat(3, 1fr);
 }
 .scenes button {
@@ -483,44 +362,6 @@ figcaption,
 .scenes button:nth-child(3) {
   transition-delay: 0.2s;
 }
-.panel.arrival {
-  width: min(920px, 100%);
-}
-.arrivalbody {
-  align-items: center;
-  gap: 6%;
-  margin-top: 34px;
-}
-.arrivalbody .watch {
-  margin-left: 0;
-}
-.arrivalbody i {
-  border-color: currentColor;
-}
-.map figcaption {
-  font-size: 10px;
-  letter-spacing: 0;
-}
-.map a {
-  text-decoration: underline;
-}
-.triptych {
-  gap: 12px;
-}
-.triptych img {
-  height: auto;
-  aspect-ratio: 1.2;
-  object-position: 50% 52%;
-}
-.road {
-  stroke-dasharray: 1;
-  animation: draw 2.8s ease both;
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
 .panel,
 .action {
   border-radius: 0;
@@ -529,15 +370,6 @@ figcaption,
   width: min(90vw, 1380px);
   max-height: 78dvh;
   background: black;
-}
-.drawings > div:nth-child(2) {
-  background: #f7f3e9;
-  width: min(88vw, 840px);
-  padding: 3vw;
-}
-.drawings > div:nth-child(2) img {
-  max-height: 60dvh;
-  max-width: 100%;
 }
 .enquiry img {
   aspect-ratio: 1.9;
@@ -584,9 +416,6 @@ figcaption,
   .journal p {
     max-width: 50%;
   }
-  .rail button {
-    flex-basis: calc((100% - 3vw) / 3);
-  }
 }
 @media (max-width: 700px) {
   html {
@@ -613,13 +442,6 @@ figcaption,
   }
   .userbtn svg {
     width: 16px;
-  }
-  .aerial {
-    width: 100svh;
-    min-width: 480px;
-    height: 100vw;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%) rotate(-90deg);
   }
   .invitation h1 {
     font-size: 10.25vw;
@@ -656,8 +478,7 @@ figcaption,
     height: 39px;
   }
   .duo,
-  .journal,
-  .arrivalbody {
+  .journal {
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -689,33 +510,6 @@ figcaption,
   .portrait {
     aspect-ratio: 0.85;
   }
-  .pair {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  .railhead {
-    margin: 34px 0 15px;
-    padding-top: 20px;
-    font-size: 15px;
-  }
-  .rail {
-    gap: 14px;
-  }
-  .rail button {
-    flex-basis: 77%;
-  }
-  .rail button:last-child {
-    margin-right: 23%;
-  }
-  .design .prose {
-    order: -1;
-  }
-  .thumbs {
-    margin-top: 22px;
-  }
-  .study {
-    aspect-ratio: 1.15;
-  }
   .scenes {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -727,23 +521,11 @@ figcaption,
     margin: 16px 0 6px;
     font-size: 22px;
   }
+  #events .prose {
+    order: -1;
+  }
   .twins {
     gap: 12px;
-  }
-  .arrivalbody .map {
-    order: 2;
-  }
-  .arrivalbody {
-    margin-top: 24px;
-  }
-  .triptych {
-    gap: 6px;
-  }
-  .triptych img {
-    aspect-ratio: 0.7;
-  }
-  .triptych figcaption {
-    font-size: 11px;
   }
   .panel.cinema video {
     width: 92vw;
@@ -768,7 +550,7 @@ figcaption,
   }
 }
 
-.motion .ring {
+.motion .progress-ring {
   position: absolute;
   inset: -2px;
   width: calc(100% + 4px);

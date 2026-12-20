@@ -5,7 +5,8 @@ import { clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
 export const cn = (...inputs) => twMerge(clsx(inputs))
-export const media = (path) => import.meta.env.BASE_URL + path.slice(1)
+export const media = (path) =>
+  window.estateMedia?.[path] ?? import.meta.env.BASE_URL + path.slice(1)
 export const asset = (name) => media('/images/' + name + '.webp')
 export function Action({ children, className, ref, ...props }) {
   return (

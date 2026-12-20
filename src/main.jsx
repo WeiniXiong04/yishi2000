@@ -18,14 +18,7 @@ import { Sheet, media, Action } from './ui'
 import venue from './venue.json'
 import './style.css'
 
-import Estate, {
-  Arrival,
-  Header,
-  Picture,
-  links,
-  photos,
-  Enquiry,
-} from './Estate'
+import Estate, { Header, Picture, links, photos, Enquiry } from './Estate'
 import { Film } from './Film'
 const reserve = '预约入园'
 function Arrows({ step }) {
@@ -64,18 +57,7 @@ function Tag({ children }) {
   return <div className="tag">{children}</div>
 }
 function Viewer({ index, set, close }) {
-  const [start, end] =
-    index < 6
-      ? [0, 6]
-      : index < 12
-        ? [6, 12]
-        : index < 17
-          ? [12, 17]
-          : index < 19
-            ? [17, 19]
-            : [19, 22]
-  const step = (d) =>
-    set(start + ((index - start + d + end - start) % (end - start)))
+  const step = (d) => set((index + d + photos.length) % photos.length)
   useEffect(() => {
     const key = (e) => {
       if (e.key === 'ArrowRight') step(1)
@@ -87,10 +69,8 @@ function Viewer({ index, set, close }) {
   const [id, name, alt] = photos[index]
   return (
     <Sheet
-      className={start === 12 ? 'viewer drawings' : 'viewer'}
-      title={
-        name + '　' + count(index - start + 1) + ' / ' + count(end - start)
-      }
+      className="viewer"
+      title={name + '　' + count(index + 1) + ' / ' + count(photos.length)}
       close={close}
     >
       <div {...useSwipe(step)}>
@@ -127,8 +107,8 @@ function Guide({ open }) {
         <div className="rules">
           {[
             [
-              '花园介绍',
-              '一石的首座庄园位于长沙县安沙镇鼎功桥村。沿小径可看水庭、土墙与木廊。院子仍在建造中，请只在开放区域内游览。',
+              '预约须知',
+              '请通过一石小程序预约，出发前与园方确认开放时间。园区不接待未满 15 岁的访客，请勿携带宠物。团体活动和商业拍摄请提前联系园方。',
             ],
             ['体验与活动', venue.functions],
             ['游览须知', venue.notice_text],
@@ -166,7 +146,7 @@ function Footer({ open }) {
             <a href="tel:18075190166">联系客服　180 7519 0166</a>
           </div>
           <button className="text-link" onClick={() => open('consult')}>
-            营造咨询
+            设计咨询
             <ArrowUpRight />
           </button>
           <a className="circle" aria-label="回到顶部" href="#home">
@@ -175,7 +155,7 @@ function Footer({ open }) {
         </div>
         <div className="foot-base">
           <span>© 一石2000　YSHI</span>
-          <a href="#story">安沙乡土家园</a>
+          <a href="#home">安沙乡土家园</a>
         </div>
       </div>
     </footer>
@@ -247,10 +227,8 @@ function App() {
       )}
       {view === 'film' ? (
         <Film close={close} />
-      ) : view === 'road' ? (
-        <Arrival open={open} close={close} />
-      ) : view === 'consult' || view === 'notice' ? (
-        <Enquiry close={close} consult={view === 'consult'} />
+      ) : ['consult', 'notice', 'event'].includes(view) ? (
+        <Enquiry close={close} type={view} />
       ) : view === 'menu' ? (
         <Sheet title="一石2000" close={close} className="mobile-links">
           {links.map(([key, text]) => (

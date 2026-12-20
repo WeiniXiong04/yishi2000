@@ -2,8 +2,21 @@ import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { Sheet, media } from './ui'
 
-// Keep decorative motion separate from the visitor-controlled short film.
-export function Aerial({ blocked }) {
+function useGardenFilm() {
+  const [portrait, setPortrait] = useState(
+    () => matchMedia('(orientation: portrait)').matches,
+  )
+  useEffect(() => {
+    const mq = matchMedia('(orientation: portrait)')
+    const update = () => setPortrait(mq.matches)
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+  return portrait ? '/film/garden-portrait' : '/film/garden'
+}
+
+export function GardenLoop({ blocked }) {
+  const film = useGardenFilm()
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
   const [paused, setPaused] = useState(
@@ -30,16 +43,15 @@ export function Aerial({ blocked }) {
       el.pause()
       return
     }
-    el.playbackRate = 0.68
     el.play().catch((e) => {
       if (e.name !== 'AbortError') setPaused(true)
     })
-  }, [paused, blocked, visible])
-  const poster = media('/film/roof.webp')
+  }, [paused, blocked, visible, film])
+  const poster = media(film + '.webp')
   return (
     <>
       <div
-        className="aerial"
+        className="garden-loop"
         style={{ backgroundImage: 'url(' + poster + ')' }}
       >
         <video
@@ -50,11 +62,11 @@ export function Aerial({ blocked }) {
           preload="none"
           ref={ref}
           poster={poster}
-          src={media('/film/roof.mp4')}
+          src={media(film + '.mp4')}
+          onLoadedData={() => fail(false)}
           onError={() => fail(true)}
           onTimeUpdate={({ currentTarget: v }) => {
             if (v.duration) {
-              v.style.opacity = Math.min(1, (v.duration - v.currentTime) * 1.5)
               v.closest('.opening').style.setProperty(
                 '--played',
                 v.currentTime / v.duration,
@@ -66,10 +78,10 @@ export function Aerial({ blocked }) {
       {!failed && (
         <button
           className="motion"
-          aria-label={paused ? '播放航拍' : '暂停航拍'}
+          aria-label={paused ? '播放花园短片' : '暂停花园短片'}
           onClick={() => setPaused(!paused)}
         >
-          <svg className="ring" viewBox="0 0 46 46" aria-hidden="true">
+          <svg className="progress-ring" viewBox="0 0 46 46" aria-hidden="true">
             <circle
               cx="23"
               cy="23"
@@ -90,15 +102,21 @@ export function Aerial({ blocked }) {
   )
 }
 export function Film({ close }) {
+  const [film] = useState(() =>
+    matchMedia('(orientation: portrait)').matches
+      ? '/film/garden-portrait'
+      : '/film/garden',
+  )
   return (
-    <Sheet className="viewer cinema" title="从长沙到安沙" close={close}>
+    <Sheet className="viewer cinema" title="安沙花园 · 00:24" close={close}>
       <video
-        aria-label="沿途稻田、老屋初访、清理场地和建造中的庄园，无声短片"
+        aria-label="安沙花园实拍，白墙屋瓦、檐下花境、南院、池畔与石上清泉，无声短片"
         controls
         autoPlay
         playsInline
         muted
-        src={media('/film/journey.mp4')}
+        poster={media(film + '.webp')}
+        src={media(film + '.mp4')}
       />
     </Sheet>
   )
