@@ -19,7 +19,6 @@ import venue from './venue.json'
 import './style.css'
 
 import Estate, { Header, Picture, links, photos, Enquiry } from './Estate'
-import { Film } from './Film'
 const reserve = '预约入园'
 function Arrows({ step }) {
   return (
@@ -225,9 +224,7 @@ function App() {
       {photo !== null && (
         <Viewer index={photo} set={setPhoto} close={() => setPhoto(null)} />
       )}
-      {view === 'film' ? (
-        <Film close={close} />
-      ) : ['consult', 'notice', 'event'].includes(view) ? (
+      {['consult', 'notice', 'event'].includes(view) ? (
         <Enquiry close={close} type={view} />
       ) : view === 'menu' ? (
         <Sheet title="一石2000" close={close} className="mobile-links">

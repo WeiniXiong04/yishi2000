@@ -8,7 +8,6 @@ html {
 .mast > div,
 .menubtn,
 .reserve,
-.watch,
 .where,
 .eyebrow,
 .linebtn,
@@ -126,7 +125,6 @@ html {
 }
 .invitation {
   text-align: center;
-  margin-top: 4vh;
   animation: lift 1.4s both;
 }
 .eyebrow {
@@ -158,19 +156,11 @@ html {
   text-indent: 0.17em;
   text-shadow: 0 2px 18px #14140455;
 }
-.watch {
-  gap: 13px;
-  font-size: 14px;
-  letter-spacing: 0.15em;
-  margin: 30px auto 0;
-}
-.watch i,
 .motion,
 .descend {
   display: grid;
   place-items: center;
 }
-.watch i,
 .motion {
   height: 44px;
   width: 44px;
@@ -178,17 +168,8 @@ html {
   border-radius: 50%;
   transition: background 0.4s;
 }
-.watch i {
-  padding-left: 2px;
-}
-.watch:hover i,
 .motion:hover {
   background: #ffffff40;
-}
-.watch small {
-  font: 13px Georgia;
-  letter-spacing: 0.06em;
-  opacity: 0.85;
 }
 .motion,
 .where,
@@ -366,11 +347,6 @@ button:hover .photo img {
 .action {
   border-radius: 0;
 }
-.panel.cinema video {
-  width: min(90vw, 1380px);
-  max-height: 78dvh;
-  background: black;
-}
 .enquiry img {
   aspect-ratio: 1.9;
   height: auto;
@@ -451,12 +427,6 @@ button:hover .photo img {
     font-size: 11px;
     margin-bottom: 16px;
   }
-  .watch {
-    font-size: 13px;
-    margin-top: 22px;
-    gap: 11px;
-  }
-  .watch i,
   .motion {
     width: 38px;
     height: 38px;
@@ -526,12 +496,6 @@ button:hover .photo img {
   }
   .twins {
     gap: 12px;
-  }
-  .panel.cinema video {
-    width: 92vw;
-  }
-  .panel.cinema h2 {
-    font-size: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

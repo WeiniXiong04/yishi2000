@@ -1,12 +1,5 @@
 import { useState, useEffect } from 'react'
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Play,
-  MapPin,
-  Plus,
-  Phone,
-} from 'lucide-react'
+import { ArrowDown, ArrowUpRight, MapPin, Plus, Phone } from 'lucide-react'
 import { asset, media, Sheet } from './ui'
 import { GardenLoop } from './Film'
 import './estate.css'
@@ -73,17 +66,7 @@ export function Header({ open }) {
     </header>
   )
 }
-function Watch({ open }) {
-  return (
-    <button className="watch" onClick={() => open('film')}>
-      <i>
-        <Play size={13} fill="currentColor" />
-      </i>
-      观看花园短片 <small>00:24</small>
-    </button>
-  )
-}
-function Hero({ open, blocked }) {
+function Hero({ blocked }) {
   return (
     <section id="home" className="opening">
       <GardenLoop blocked={blocked} />
@@ -92,7 +75,6 @@ function Hero({ open, blocked }) {
           YSHI <b /> ANSHA
         </div>
         <h1>安沙乡土家园</h1>
-        <Watch open={open} />
       </div>
       <div className="where">
         <MapPin size={15} />
@@ -249,7 +231,7 @@ export default function Estate({ open, show, blocked }) {
   }, [])
   return (
     <>
-      <Hero open={open} blocked={blocked} />
+      <Hero blocked={blocked} />
       <Commission show={show} open={open} />
       <Gallery show={show} />
       <Events show={show} open={open} />

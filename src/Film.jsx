@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
-import { Sheet, media } from './ui'
+import { media } from './ui'
 
 function useGardenFilm() {
   const [portrait, setPortrait] = useState(
@@ -18,35 +18,52 @@ function useGardenFilm() {
 export function GardenLoop({ blocked }) {
   const film = useGardenFilm()
   const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-  const [paused, setPaused] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
+  const [visible, setVisible] = useState(true)
+  const [paused, setPaused] = useState(false)
+  const [needsTap, setNeedsTap] = useState(false)
   const [failed, fail] = useState(false)
+  const shouldPlay = visible && !blocked && !paused
   useEffect(() => {
-    const el = ref.current
-    const observer = new IntersectionObserver(([e]) =>
-      setVisible(e.isIntersecting),
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting),
     )
-    observer.observe(el)
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const change = () => setPaused(mq.matches)
-    mq.addEventListener('change', change)
-    return () => {
-      observer.disconnect()
-      mq.removeEventListener('change', change)
-    }
+    observer.observe(ref.current)
+    return () => observer.disconnect()
   }, [])
   useEffect(() => {
     const el = ref.current
-    if (paused || blocked || !visible) {
+    if (!shouldPlay) {
       el.pause()
       return
     }
-    el.play().catch((e) => {
-      if (e.name !== 'AbortError') setPaused(true)
-    })
-  }, [paused, blocked, visible, film])
+    let active = true
+    const start = () => {
+      if (document.hidden) return
+      el.defaultMuted = true
+      el.muted = true
+      el.play().catch((error) => {
+        if (active && error.name !== 'AbortError' && el.paused)
+          setNeedsTap(true)
+      })
+    }
+    start()
+    document.addEventListener('WeixinJSBridgeReady', start)
+    document.addEventListener('visibilitychange', start)
+    return () => {
+      active = false
+      document.removeEventListener('WeixinJSBridgeReady', start)
+      document.removeEventListener('visibilitychange', start)
+    }
+  }, [shouldPlay, film])
+  function togglePlayback() {
+    if (ref.current.paused) {
+      setPaused(false)
+      ref.current.play().catch(() => setNeedsTap(true))
+    } else {
+      ref.current.pause()
+      setPaused(true)
+    }
+  }
   const poster = media(film + '.webp')
   return (
     <>
@@ -56,10 +73,13 @@ export function GardenLoop({ blocked }) {
       >
         <video
           aria-hidden="true"
+          autoPlay={shouldPlay}
           muted
           loop
           playsInline
-          preload="none"
+          preload="auto"
+          webkit-playsinline=""
+          onPlaying={() => setNeedsTap(false)}
           ref={ref}
           poster={poster}
           src={media(film + '.mp4')}
@@ -78,8 +98,8 @@ export function GardenLoop({ blocked }) {
       {!failed && (
         <button
           className="motion"
-          aria-label={paused ? '播放花园短片' : '暂停花园短片'}
-          onClick={() => setPaused(!paused)}
+          aria-label={paused || needsTap ? '播放花园短片' : '暂停花园短片'}
+          onClick={togglePlayback}
         >
           <svg className="progress-ring" viewBox="0 0 46 46" aria-hidden="true">
             <circle
@@ -91,7 +111,7 @@ export function GardenLoop({ blocked }) {
               stroke="currentColor"
             />
           </svg>
-          {paused ? (
+          {paused || needsTap ? (
             <Play size={15} fill="currentColor" />
           ) : (
             <Pause size={15} fill="currentColor" />
@@ -99,25 +119,5 @@ export function GardenLoop({ blocked }) {
         </button>
       )}
     </>
-  )
-}
-export function Film({ close }) {
-  const [film] = useState(() =>
-    matchMedia('(orientation: portrait)').matches
-      ? '/film/garden-portrait'
-      : '/film/garden',
-  )
-  return (
-    <Sheet className="viewer cinema" title="安沙花园 · 00:24" close={close}>
-      <video
-        aria-label="安沙花园实拍，白墙屋瓦、檐下花境、南院、池畔与石上清泉，无声短片"
-        controls
-        autoPlay
-        playsInline
-        muted
-        poster={media(film + '.webp')}
-        src={media(film + '.mp4')}
-      />
-    </Sheet>
   )
 }
